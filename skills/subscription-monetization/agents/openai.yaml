@@ -1,0 +1,4 @@
+interface:
+  display_name: "Subscription Monetization"
+  short_description: "Test subscription offers, retries and payback"
+  default_prompt: "Use $subscription-monetization to check whether this subscription experiment increased contribution and find its break-even point."

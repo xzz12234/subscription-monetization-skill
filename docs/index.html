@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription Monetization Skill · Break-even calculator</title>
+<meta name="description" content="Test intro offers, payment recovery and bundle cannibalization. A free browser calculator and eight subscription experiment patterns for Codex.">
+<meta property="og:title" content="60 more orders. $200 less contribution.">
+<meta property="og:description" content="Would you roll it out? Change four numbers to find the break-even point.">
+<meta property="og:image" content="https://xzz12234.github.io/subscription-monetization-skill/preview.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#102f2c;--muted:#4b635f;--line:#d2dcd6;--lime:#d4fc8c;--red:#b84428;--green:#107259;--paper:#f6f7f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{width:min(1120px,91vw);margin:auto}
+header,footer,.row,nav,.brand,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:26px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:18px;font-weight:740;letter-spacing:-.5px;justify-content:start;gap:10px}
+.logo{width:32px;height:32px;background:var(--ink);border-radius:9px;display:flex;align-items:flex-end;gap:3px;justify-content:center;padding:7px}
+.logo i{width:4px;height:100%;background:var(--lime);border-radius:1px}
+.logo i:first-child{height:40%}.logo i:last-child{height:67%}
+button,input,a{font:inherit;color:inherit}
+a{text-underline-offset:3px}
+button{border:0;background:none;padding:0;cursor:pointer}
+button:hover,a:hover{opacity:.8}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #44987e;outline-offset:3px}
+.controls{font-size:14px;font-weight:650;gap:22px}
+.action{padding:10px 17px;background:var(--ink);color:white;border-radius:9px;text-decoration:none;display:inline-block;font-size:14px;font-weight:650}
+nav{justify-content:start;gap:5px;margin:28px 0}
+nav button{font-size:14px;font-weight:600;color:var(--muted);padding:10px 15px;border-radius:8px}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--lime)}
+nav button span{font:12px ui-monospace,monospace;opacity:.77;margin-right:8px}
+nav #reset{margin-left:auto;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.panel{display:grid;grid-template-columns:1.12fr 1fr;gap:5%;align-items:center;padding:15px 0 55px}
+.kicker{font:700 11px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:1.6px;display:flex;align-items:center;gap:9px;text-transform:uppercase;color:var(--green)}
+.kicker:before{content:'';width:20px;height:2px;background:currentColor}
+h1{font-size:clamp(42px,4.65vw,66px);line-height:1.04;letter-spacing:-.055em;margin:18px 0 21px;font-weight:750}
+#second{display:block;color:var(--red)}
+#second.positive{color:var(--green)}
+#second.zero{color:var(--ink)}
+p{margin:0;color:var(--muted)}#intro{max-width:480px;font-size:17px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:27px}
+label{font-size:13px;font-weight:600;color:#3e5752}
+input{margin-top:6px;display:block;width:100%;min-width:0;background:#fff;border:1px solid #cbd6cf;border-radius:10px;padding:10px 13px;color:var(--ink);font-size:19px;font-weight:630;font-variant-numeric:tabular-nums}
+input:invalid{border-color:var(--red)}
+#readout{background:var(--ink);color:white;border-radius:22px;padding:33px 34px;box-shadow:0 16px 30px #163e2e10;min-width:0}
+#readout .kicker{color:var(--lime)}.money{font-size:clamp(19px,2vw,24px);font-weight:670;letter-spacing:-.025em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:right}
+.row{font-size:14px;color:#e4efeb;margin:20px 0 8px}.row .money{color:white}
+.track{height:12px;background:#345450;border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--lime);border-radius:4px}
+#bar1{background:#ff9a7f}
+#net{border-top:1px solid #41605d;padding:18px 0 0;margin:24px 0 22px;color:white;font-weight:650;font-size:16px}
+#net .money{font-size:32px;color:var(--lime)}
+#net .money.loss{color:#ff9a7f}
+#floor{background:#21443f;padding:17px 19px;border-radius:12px}
+#floor b{color:var(--lime);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+#floor p{color:#f2f8ee;margin-top:5px;font-size:15px}
+#message{color:var(--red);font-size:14px;margin-top:7px}
+#readout.invalid{display:none}
+aside{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:36px 0}
+h2{margin:0 0 8px;font-size:24px;letter-spacing:-.65px}
+aside p{font-size:15px;max-width:450px}
+#promptBox{border:1px solid var(--line);background:white;padding:20px 22px;border-radius:14px}
+#promptBox p{font:14px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#copy{font-weight:680;color:var(--green);font-size:14px;margin-top:14px}
+aside .action{margin-top:16px}
+footer{border-top:1px solid var(--line);padding:19px 0 28px;font-size:13px;color:var(--muted)}
+[lang=zh] h1{letter-spacing:-.032em;line-height:1.18}
+@media(max-width:880px){.wrap{max-width:600px}.panel,aside{grid-template-columns:1fr;gap:24px}.panel{padding:10px 0 30px}h1{font-size:clamp(37px,7.75vw,54px)}header{padding:17px 0}.brand{font-size:16px}.controls{gap:14px}nav{margin:15px 0;flex-wrap:wrap}nav button{padding:8px 10px;font-size:13px}nav button span{display:none}nav #reset{padding-right:0}.form{margin-top:20px;gap:14px}label{display:flex;flex-direction:column;justify-content:space-between}#readout{padding:24px}footer{flex-wrap:wrap}#intro{font-size:16px}.row{margin-top:16px}}
+@media(max-width:510px){.brand{max-width:165px;font-size:14px;line-height:1.2}.logo{flex:none}.controls .action{font-size:13px;padding:8px 12px}.controls{gap:12px}.row{font-size:13px}nav{gap:3px}nav button{padding:8px 7px}nav #reset{font-size:12px}#net .money{font-size:26px}.money{font-size:18px}h1{margin-top:12px;margin-bottom:14px}#readout{border-radius:16px;padding:20px}}
+</style>
+<div class="wrap">
+<header>
+<div class="brand"><div class="logo" aria-hidden="true"><i></i><i></i><i></i></div>Subscription Monetization</div>
+<div class="controls"><button id="language">中文</button><a id="repo" class="action" href="https://github.com/xzz12234/subscription-monetization-skill">GitHub ↗</a></div>
+</header>
+<main>
+<nav aria-label="Scenarios"><button id="tab0"></button><button id="tab1"></button><button id="tab2"></button><button id="reset"></button></nav>
+<div class="panel">
+<section><div class="kicker" id="kicker"></div>
+<h1><span id="first"></span> <span id="second"></span></h1>
+<p id="intro"></p>
+<div class="form">
+<label><span id="k0"></span><input id="i0" type="number" min="0" max="1000000" inputmode="numeric" required></label>
+<label><span id="k1"></span><input id="i1" type="number" min="0" max="100000" step=".01" inputmode="decimal" required></label>
+<label><span id="k2"></span><input id="i2" type="number" min="0" max="1000000" inputmode="numeric" required></label>
+<label><span id="k3"></span><input id="i3" type="number" min=".01" max="100000" step=".01" inputmode="decimal" required></label>
+</div>
+<div role="alert" id="message"></div></section>
+<section id="readout" aria-live="polite">
+<div class="kicker" id="summary"></div>
+<div class="row"><span id="name0"></span><span id="v0" class="money"></span></div><div class="track"><i id="bar0"></i></div>
+<div class="row"><span id="name1"></span><span id="v1" class="money"></span></div><div class="track"><i id="bar1"></i></div>
+<div class="row" id="net"><span id="delta"></span><span class="money" id="value"></span></div>
+<div id="floor"><b id="limit"></b><p id="explain"></p></div>
+</section>
+</div>
+<aside>
+<div><h2 id="ask"></h2><p id="about"></p><a class="action" id="get" href="https://github.com/xzz12234/subscription-monetization-skill#install"></a></div>
+<div id="promptBox"><p id="scenario"></p><button id="copy"></button></div>
+</aside>
+</main>
+<footer><span id="privacy"></span><a id="guide" href="https://github.com/xzz12234/subscription-monetization-skill/blob/main/skills/subscription-monetization/references/experiments.md"></a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const put=(id,text)=>$(id).textContent=text;
+const names=['offer','retry','bundle'];
+const values=[[100,30,40,80],[12,50,20,25],[30,15,20,30]];
+let lang='en',tab=0;
+const t=(en,zh)=>lang==='zh'?zh:en;
+const items=[0,1,2,3].map(i=>$('i'+i));
+const cash=c=>(Math.abs(c)/100).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:c%100===0?0:2});
+function render(){
+ const retry=tab===1;
+ const valid=items.every(x=>x.checkValidity())&&(!retry||(+items[3].value>0));
+ put('message',valid?'':t('Use whole counts and amounts with up to two decimals. The last amount must be positive.','数量须为非负整数，金额最多两位小数，最后一项须大于零。'));
+ $('readout').classList.toggle('invalid',!valid);
+ $('copy').disabled=!valid;
+ $('copy').textContent=t('Copy this prompt','复制这条提问');
+ if(!valid){put('first',t('Check inputs','请检查输入'));put('second','');put('scenario','');return}
+ const [a,b,c,d]=items.map((x,i)=>Math.round(+x.value*(i%2?100:1)));
+ const gain=retry?c*d:a*b, loss=retry?a*b:c*d, delta=gain-loss;
+ const count=retry?c-a:a-c;
+ const unit=t(retry?'recoveries':'orders',retry?'笔恢复付款':'笔订单');
+ const phrase=t((count===0?'Same number of':Math.abs(count).toLocaleString('en-US')+(count<0?' fewer':' more'))+' '+(Math.abs(count)===1?(retry?'recovery':'order'):unit)+'.',count===0?'笔数不变。':(count>0?'多了 ':'少了 ')+Math.abs(count)+unit+'。');
+ put('first',phrase);
+ put('second',delta===0?t('Break-even.','刚好持平。'):t(cash(delta)+(delta<0?' less.':' more.'),(delta<0?'少了 ':'多了 ')+cash(delta)+'。'));
+ $('second').className=delta<0?'':delta>0?'positive':'zero';
+ $('value').className='money'+(delta<0?' loss':'');
+ put('value',(delta<0?'−':delta>0?'+':'')+cash(delta));
+ put('v0',cash(gain));put('v1',cash(loss));
+ $('bar0').style.width=(100*gain/Math.max(gain,loss,1))+'%';
+ $('bar1').style.width=(100*loss/Math.max(gain,loss,1))+'%';
+ const edge=retry?Math.ceil(loss/d):Math.floor(gain/d);
+ const noun=tab===0?t('standard orders','标准套餐订单'):t('standalone orders','单品订单');
+ put('explain',retry?t('Recover at least '+edge+' payments at '+cash(d)+' each to match or beat the control.','每笔收回 '+cash(d)+'，至少恢复 '+edge+' 笔才能追平或超过原方案。'):t('You can lose up to '+edge+' '+noun+' before the gain disappears. At '+(edge+1)+', contribution falls below baseline.','最多可以少卖 '+edge+' 笔'+noun+'而不减少贡献。少卖 '+(edge+1)+' 笔时，总贡献会低于对照。'));
+ const detail=[t('We gained '+a+' intro orders at '+cash(b)+' contribution each and lost '+c+' standard orders at '+cash(d)+' each over 90 days.','90 天内首周方案多卖 '+a+' 笔，每笔贡献 '+cash(b)+'，标准方案少卖 '+c+' 笔，每笔贡献 '+cash(d)+'。'),t('For equal numbers of eligible failures, control recovered '+a+' payments at '+cash(b)+' and treatment recovered '+c+' at '+cash(d)+'.','两组符合恢复条件的失败订单数相同，对照组收回 '+a+' 笔，每笔 '+cash(b)+'，实验组收回 '+c+' 笔，每笔 '+cash(d)+'。'),t('The bundle gained '+a+' orders at '+cash(b)+' contribution each and displaced '+c+' standalone orders at '+cash(d)+' each.','组合包多卖 '+a+' 单，每单贡献 '+cash(b)+'，单品少卖 '+c+' 单，每单贡献 '+cash(d)+'。')][tab];
+ put('scenario','$subscription-monetization '+detail+t(' Is this worth rolling out? Find the break-even point and the biggest risk.','适合放量吗？请算保本线，指出最大的风险。'));
+}
+function show(reset=true){
+ document.documentElement.lang=lang;
+ put('language',t('中文','English'));put('reset',t('Reset','重置'));
+ const labels=t(['Intro offer','Payment retry','Bundle'],['首周优惠','扣款恢复','组合包']);
+ labels.forEach((title,i)=>{const node=$('tab'+i);node.textContent=title;const span=document.createElement('span');span.textContent='0'+(i+1);node.prepend(span);node.setAttribute('aria-pressed',i===tab)});
+ put('kicker',t('Scenario 0'+(tab+1)+' / '+(tab===1?'Recovered cash':'Unit economics'),'情景 0'+(tab+1)+' / '+(tab===1?'实收变化':'套餐贡献')));
+ const rows=[
+ t(['Extra intro orders','Contribution per intro ($)','Lost standard orders','Contribution per standard ($)'],['新增首周订单','首周方案单均贡献 ($)','减少的标准订单','标准方案单均贡献 ($)']),
+ t(['Control recoveries','Cash per recovery ($)','Test recoveries','Cash per test recovery ($)'],['对照组恢复笔数','对照组每笔实收 ($)','实验组恢复笔数','实验组每笔实收 ($)']),
+ t(['Extra bundle orders','Contribution per bundle ($)','Lost standalone orders','Contribution per single ($)'],['新增组合包订单','组合包单均贡献 ($)','减少的单品订单','单品单均贡献 ($)'])];
+ rows[tab].forEach((s,i)=>{put('k'+i,s);if(reset)items[i].value=values[tab][i]});
+ put('intro',[t('A cheaper first week can pull buyers away from your full plan. Change the order mix to see what happens over 90 days.','低价首周吸引新买家，也可能挤掉标准套餐。改改下面的订单数，看看 90 天贡献会怎么变。'),t('How many extra payments must a discount recover? Compare two equally sized groups of eligible failed orders before fees.','折扣要多收回几笔才值？按两组相同的合格失败订单量，比较扣手续费前的收款。'),t('Bundles can replace profitable single items. Compare both sides of the basket over the same period.','组合包也会挤掉单品。对比同一观察期内整篮子商品的贡献变化。')][tab]);
+ const titles=[t(['90-day contribution','New intro orders','Lost standard orders','Net change'],['90 天贡献','新增首周方案贡献','损失的标准套餐贡献','净变化']),t(['Recovered cash','Test receipts','Control receipts','Net change'],['恢复实收','实验组收款','对照组收款','净变化']),t(['Basket contribution','Bundle contribution','Lost standalone contribution','Net change'],['总贡献','组合包贡献','损失的单品贡献','净变化'])];
+ ['summary','name0','name1','delta'].forEach((k,i)=>put(k,titles[tab][i]));
+ put('limit',t('Break-even rule','保本线'));
+ put('ask',t('Would you roll it out?','值得放量吗？'));
+ put('about',t('Try the same question in Codex. The skill checks the math, flags missing evidence and suggests the next experiment.','把示例问题交给 Codex。技能会核对计算、指出缺失证据，并建议下一轮实验。'));
+ put('get',t('Install the skill ↗','安装技能 ↗'));
+ $('get').href=$('repo').href+(lang==='en'?'#install':'/blob/main/README.zh-CN.md');
+ put('privacy',t('Synthetic examples · Inputs stay in this browser · Compare equal-sized groups.','模拟案例 · 输入仅留在浏览器 · 两组样本量应相同。'));
+ put('guide',t('Read the eight experiment patterns ↗','阅读八类实验指南 ↗'));
+ render();
+}
+function load(){const p=location.hash.slice(1).split('/');lang=p[0]==='zh'?'zh':'en';tab=Math.max(0,names.indexOf(p[1]));show()}
+function updateLink(){history.replaceState(null,'','#'+lang+'/'+names[tab])}
+for(let i=0;i<3;i++)$('tab'+i).onclick=()=>{if(i!==tab){tab=i;show();updateLink()}};
+for(const input of items)input.addEventListener('input',render);
+$('language').onclick=()=>{lang=lang==='en'?'zh':'en';show(false);updateLink()};
+$('reset').onclick=()=>show();
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('scenario').textContent);put('copy',t('Copied ✓','已复制 ✓'))}catch{const range=document.createRange();range.selectNodeContents($('scenario'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);put('copy',t('Text selected · Copy manually','已选中，请手动复制'))}};
+addEventListener('hashchange',load);load();
+</script></html>
