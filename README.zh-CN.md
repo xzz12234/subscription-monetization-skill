@@ -1,26 +1,29 @@
-# 订阅商业化实验 Skill
+# 订阅商业化 Skill · Subscription Monetization
 
-[**在线试算**](https://xzz12234.github.io/subscription-monetization-skill/#zh/offer) · [English](README.md) · [安装](#安装) · [八类实验设计](skills/subscription-monetization/references/experiments.md)
+**给订阅产品创始人、增长和支付团队用的 Codex Skill。** 把脱敏的实验汇总数据交给 Codex，就能比较两组扣除退款和履约成本后各赚了多少、什么条件下能打平，以及下一轮值得测什么。
 
-给订阅产品创始人、增长和支付团队的 Codex 技能。先在线改几个数字算保本线，再用自己的汇总数据找出值得做的实验。
+[**安装到 Codex**](#安装) · [Skill 介绍](https://xzz12234.github.io/subscription-monetization-skill/#zh) · [在线试算](https://xzz12234.github.io/subscription-monetization-skill/#zh/offer) · [English](README.md)
 
-**首周优惠多卖了 60 单，为什么 90 天净贡献反而少了 200 美元？**
+[![模拟实验中付费率上升，每千名入组者的净贡献却下降](docs/skill-preview-zh.png)](https://xzz12234.github.io/subscription-monetization-skill/#zh)
 
-假设首周体验多卖了 100 单，每单贡献 30 美元。同时，原本有人会买的标准套餐少卖了 40 单，每单贡献 80 美元。新增 3,000 美元，损失 3,200 美元。只要标准套餐少卖到第 38 单，总贡献就会低于原来。
+## 可以问它什么
 
-[![点击试算低价首周挤掉标准套餐后的净贡献](docs/preview.png)](https://xzz12234.github.io/subscription-monetization-skill/#zh/offer)
+| 你要做的决定 | Skill 会核对什么 |
+| --- | --- |
+| 下一个付费新客最多能花多少钱？ | 按同一批新客的[投放回收](skills/subscription-monetization/references/feedback.md)测算可承受的 CAC，再单独看增量成本。 |
+| 哪个国家、哪类素材值得继续投？ | 对比[市场差异](skills/subscription-monetization/references/markets.md)和[素材主题](skills/subscription-monetization/references/creative.md)，去掉花费最高的一条再看结果。 |
+| 首周优惠和加购真的增收了吗？ | 对比[价格与商品组合](skills/subscription-monetization/references/offers.md)，计算少卖的原价单和后续续费。 |
+| 广告平台报告的购买数涨了，为什么实收没跟上？ | 用[五项联合分析](skills/subscription-monetization/references/joint.md)核对归因、真实曝光、重复事件、支付结果和数据缺口。 |
 
-下次做定价实验还想用？到[仓库首页](https://github.com/xzz12234/subscription-monetization-skill)点一下 **Star** 就能收藏。网页使用模拟数据，计算脚本可离线运行，无需支付凭据。
+装好后，在项目根目录打开 Codex，用上图的[模拟实验数据](examples/cohorts.csv)试一次。两组人数不同，需要折算成每千名入组者的贡献。样例没有广告费，无法推算实际获客成本。
 
-## 先试三个例子
+```text
+$subscription-monetization
+帮我分析 examples/cohorts.csv。付费率从 4% 涨到 5%，值得全量上线吗？
+算一下每千名入组用户的成本差异，告诉我什么证据会让你改变判断。
+```
 
-|入口|适合回答的问题|
-|---|---|
-|[首周优惠](https://xzz12234.github.io/subscription-monetization-skill/#zh/offer)|把首周转四周放在主报价里，最多可以少卖几份标准套餐？|
-|[支付重试](https://xzz12234.github.io/subscription-monetization-skill/#zh/retry)|补收成功率从 12% 提升到 20%，折扣是否值得？|
-|[组合包](https://xzz12234.github.io/subscription-monetization-skill/#zh/bundle)|组合包卖得好，原来的单品少卖了多少？|
-
-修改网页中的数字，复制自动生成的问题到 Codex。下载项目后也可直接打开 `docs/index.html`。
+下次复盘还想用，可以去[仓库首页](https://github.com/xzz12234/subscription-monetization-skill)点 **Star** 收藏。
 
 ## 安装
 
@@ -44,6 +47,16 @@ $subscription-monetization
 ```
 
 **示例判断**　恢复率从 12% 提高到 20%，实收却从 600 元降至 500 元。半价至少要恢复 24 笔才能追平。保留对照，再核算手续费、退款和后续续费价值。
+
+## 先试三个例子
+
+|入口|适合回答的问题|
+|---|---|
+|[首周优惠](https://xzz12234.github.io/subscription-monetization-skill/#zh/offer)|把首周转四周放在主报价里，最多可以少卖几份标准套餐？|
+|[支付重试](https://xzz12234.github.io/subscription-monetization-skill/#zh/retry)|补收成功率从 12% 提升到 20%，折扣是否值得？|
+|[组合包](https://xzz12234.github.io/subscription-monetization-skill/#zh/bundle)|组合包卖得好，原来的单品少卖了多少？|
+
+修改网页中的数字，复制自动生成的问题到 Codex。下载项目后也可直接打开 `docs/index.html`。
 
 ## 独立计算
 

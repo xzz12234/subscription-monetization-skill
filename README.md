@@ -1,26 +1,30 @@
 # Subscription Monetization Skill
 
-[**Try the calculator**](https://xzz12234.github.io/subscription-monetization-skill/) · [中文说明](README.zh-CN.md) · [Install](#install) · [Eight experiments](skills/subscription-monetization/references/experiments.md)
+**A Codex skill for founders, growth teams and payment specialists.** Give it anonymized totals from a subscription experiment. It works out what each group earned after refunds and costs, finds the break-even point and suggests one change to test next.
 
-A Codex skill for subscription growth teams. Try a scenario in your browser, then use the skill to check your own numbers and design a test.
+[**Install for Codex**](#install) · [Skill overview](https://xzz12234.github.io/subscription-monetization-skill/) · [Try the calculator](https://xzz12234.github.io/subscription-monetization-skill/#en/offer) · [中文说明](README.zh-CN.md)
 
-**Your intro offer got 60 more orders. Why did you lose $200 in contribution?**
+[![Sample Codex analysis showing why a higher conversion rate can mean lower contribution](docs/skill-preview.png)](https://xzz12234.github.io/subscription-monetization-skill/)
 
-In this example, the offer added 100 introductory orders worth $30 each over 90 days. It also displaced 40 standard orders worth $80 each. The gain is $3,000. The loss is $3,200. Even with more orders, the offer stops paying off at the 38th displaced sale.
+## What you can ask
 
-[![Interactive offer calculator showing 60 extra orders and a $200 drop in 90-day contribution](docs/preview.png)](https://xzz12234.github.io/subscription-monetization-skill/#en/offer)
+| Question | What the skill checks |
+| --- | --- |
+| How much can we spend on the next customer? | [Acquisition payback](skills/subscription-monetization/references/feedback.md) for the same cohort, with a CAC ceiling and a separate check on incremental spend. |
+| Which markets and ads deserve another test? | [Market differences](skills/subscription-monetization/references/markets.md), [creative performance](skills/subscription-monetization/references/creative.md) and whether the result depends on one ad. |
+| Did the intro offer or add-on make money? | [Prices and product mix](skills/subscription-monetization/references/offers.md), lost full-price orders and later renewals. |
+| Why did reported purchases rise faster than cash? | [Five evidence checks](skills/subscription-monetization/references/joint.md) on attribution, exposure, duplicate events, payment outcomes and missing data. |
 
-**Useful for your next experiment?** Click **Star** at the top of this repository to find it again. The demo uses fictional numbers. The calculators work offline without billing credentials.
+Try the [fictional experiment above](examples/cohorts.csv) from the repository root after installing. The two groups have different sizes, so Codex compares them per 1,000 assigned. Ad spend is missing, so actual CAC stays unknown.
 
-## Three ways to try it
+```text
+$subscription-monetization
+Review examples/cohorts.csv. Paid conversion rose from 4% to 5%.
+Should we roll out the change? Explain the cost difference per 1,000 people
+and tell me what evidence would change your recommendation.
+```
 
-| Question | Open a worked example | Decision |
-| --- | --- | --- |
-| Is the first week priced too low? | [Intro pricing](https://xzz12234.github.io/subscription-monetization-skill/#en/offer) | How many standard orders can you afford to lose? |
-| Does a discount rescue more cash? | [Payment recovery](https://xzz12234.github.io/subscription-monetization-skill/#en/retry) | Does a higher recovery rate pay for the discount? |
-| Is the new bundle incremental? | [Bundle mix](https://xzz12234.github.io/subscription-monetization-skill/#en/bundle) | How much did standalone sales fall? |
-
-Change the numbers and copy the generated question into Codex. You can also open [docs/index.html](docs/index.html) from a downloaded copy with no server.
+If you’d use this again, click **Star** to save the repository.
 
 ## Install
 
@@ -45,6 +49,16 @@ Should we roll it out? What would change the decision?
 ```
 
 **Example readout** — Recovery rose from 12% to 20%, but receipts fell from $600 to $500. At $25 the test needs 24 recoveries to tie. Keep the control while checking fees, refunds and later renewal value.
+
+## Three ways to try it
+
+| Question | Open a worked example | Decision |
+| --- | --- | --- |
+| Is the first week priced too low? | [Intro pricing](https://xzz12234.github.io/subscription-monetization-skill/#en/offer) | How many standard orders can you afford to lose? |
+| Does a discount rescue more cash? | [Payment recovery](https://xzz12234.github.io/subscription-monetization-skill/#en/retry) | Does a higher recovery rate pay for the discount? |
+| Is the new bundle incremental? | [Bundle mix](https://xzz12234.github.io/subscription-monetization-skill/#en/bundle) | How much did standalone sales fall? |
+
+Open a scenario, change the numbers and copy the generated question into Codex. The calculator runs in your browser. You can also open `docs/index.html` from a downloaded copy.
 
 ## Run the numbers without an agent
 

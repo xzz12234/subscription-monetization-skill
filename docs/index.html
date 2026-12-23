@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Subscription Monetization Skill · Break-even calculator</title>
-<meta name="description" content="Test intro offers, payment recovery and bundle cannibalization. A free browser calculator and eight subscription experiment patterns for Codex.">
-<meta property="og:title" content="60 more orders. $200 less contribution.">
-<meta property="og:description" content="Would you roll it out? Change four numbers to find the break-even point.">
-<meta property="og:image" content="https://xzz12234.github.io/subscription-monetization-skill/preview.png">
+<title>Subscription Monetization · A Codex skill for subscription growth</title>
+<meta name="description" content="Analyze subscription experiments with Codex. Check ad payback, pricing, add-ons and payment recovery with aggregate data and offline calculators.">
+<meta property="og:title" content="Subscription Monetization · A Codex skill for subscription growth">
+<meta property="og:description" content="Paid conversion rose from 4% to 5%. Would you ship it? See what Codex finds after refunds and costs.">
+<meta property="og:image" content="https://xzz12234.github.io/subscription-monetization-skill/skill-preview.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
@@ -78,13 +79,83 @@ footer{border-top:1px solid var(--line);padding:19px 0 28px;font-size:13px;color
 @media(max-width:510px){.save{gap:10px;margin-top:16px}.save p{font-size:13px}#star{font-size:13px;padding:11px 12px}}
 @media(max-width:360px){.save{align-items:start;flex-direction:column}}
 </style>
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
 <div class="wrap">
 <header>
-<div class="brand"><div class="logo" aria-hidden="true"><i></i><i></i><i></i></div>Subscription Monetization</div>
-<div class="controls"><button id="language">中文</button><a id="repo" class="action" href="https://github.com/xzz12234/subscription-monetization-skill">GitHub ↗</a></div>
+<a id="brand" class="brand" href="#en"><div class="logo" aria-hidden="true"><i></i><i></i><i></i></div>Subscription Monetization</a>
+<div class="controls"><button id="language">中文</button><a id="repo" class="action" href="https://github.com/xzz12234/subscription-monetization-skill" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1.5l3.2 6.6 7.3 1-5.3 5.1 1.3 7.3-6.5-3.4-6.5 3.4 1.3-7.3L1.5 9.1l7.3-1z"/></svg><span id="starLabel">Star on GitHub</span><span class="compact-star" aria-hidden="true">Star</span></a></div>
 </header>
-<main>
-<nav aria-label="Scenarios"><button id="tab0"></button><button id="tab1"></button><button id="tab2"></button><button id="reset"></button></nav>
+<main id="home">
+<section class="hero">
+  <div class="pitch">
+    <div class="toolname">$subscription-monetization</div>
+    <h1><span data-zh="用 Codex 算清">A Codex skill for</span> <em data-zh="订阅实验的收益">subscription growth.</em></h1>
+    <p data-zh="把投放、订单和实验汇总数据交给 Codex。它会算出回本线，找出收入损失，帮你决定哪项改动值得上线、下一轮怎么测。">Give Codex your ad spend, order totals and experiment results. It finds the break-even point, shows where you lost money and recommends what to test next.</p>
+    <div class="hero-actions">
+      <a class="action" id="installLink" href="#en/install"><span data-zh="安装 Skill">Install the skill</span> <span aria-hidden="true">↓</span></a>
+      <a class="try" id="demoLink" href="#en/offer"><span data-zh="在线试算">Try the calculator</span> <span aria-hidden="true">→</span></a>
+    </div>
+    <small data-zh="面向订阅产品创始人、增长与支付团队。">For founders, growth teams and payment specialists.</small>
+  </div>
+  <article class="report" aria-labelledby="caseTitle">
+    <div class="report-meta">
+      <span data-zh="模拟实验 · 第 35 天">Sample experiment · Day 35</span>
+      <a href="https://github.com/xzz12234/subscription-monetization-skill/blob/main/examples/cohorts.csv" data-zh="查看 CSV ↗">View CSV ↗</a>
+    </div>
+    <h2 id="caseTitle" data-zh="付费率从 4% 涨到 5%，值得全量上线吗？">Paid conversion rose from 4% to 5%. Should we roll it out?</h2>
+    <div class="plot">
+      <div class="chart-title" data-zh="每千名入组者的净贡献（扣广告费前）">Contribution per 1,000 assigned, before ads</div>
+      <div class="bar-row"><span data-zh="对照组">Control</span><div class="rail"><i></i></div><b>$1,300</b></div>
+      <div class="bar-row"><span data-zh="实验组">Test</span><div class="rail"><i></i></div><b>$1,200</b></div>
+    </div>
+    <div class="verdict">
+      <strong data-zh="先别放量">Hold the rollout</strong>
+      <p data-zh="两组每千人都收了 1,500 美元。实验组每千人的退款和履约成本各多了 50 美元。先查退款原因和交付成本。">Both groups collected $1,500 per 1,000. The test group spent $50 more on refunds and $50 more on delivery. Check what drove both increases.</p>
+    </div>
+  </article>
+</section>
+<section class="questions" aria-labelledby="questionsTitle">
+  <div class="kicker" data-zh="使用示例">Example prompts</div>
+  <h2 id="questionsTitle" data-zh="安装后，可以这样问 Codex">What to ask Codex</h2>
+  <div class="prompt-grid">
+    <article>
+      <h3 data-zh="投放回本">Ad payback</h3>
+      <p data-zh="花 1,200 美元带来 20 名新客，35 天广告前贡献 1,500 美元。目标回收 1.2 倍，单个新客最多能花多少？">We spent $1,200 for 20 new payers. They contributed $1,500 before ads over 35 days. What CAC can we afford at a 1.2× target?</p>
+      <button class="copy-example" type="button" data-zh="复制提问">Copy prompt</button>
+    </article>
+    <article>
+      <h3 data-zh="价格与加购">Pricing and add-ons</h3>
+      <p data-zh="加购价格从 40 美元降到 32 美元，每单成本仍是 4 美元。销量要提高多少才能打平？怎么测对主订阅的影响？">If we cut an add-on from $40 to $32 with $4 in costs per sale, how many more sales do we need? How should we test the impact on base plans?</p>
+      <button class="copy-example" type="button" data-zh="复制提问">Copy prompt</button>
+    </article>
+    <article>
+      <h3 data-zh="支付与埋点">Payments and tracking</h3>
+      <p data-zh="重试后平台多报了 30 笔购买，账本只多了 12 笔实收。怎么区分重复回传、延迟到账和真正挽回的订单？">After retries the ad platform shows 30 more purchases, but we collected just 12 more payments. How do we check for duplicate events and delayed settlement?</p>
+      <button class="copy-example" type="button" data-zh="复制提问">Copy prompt</button>
+    </article>
+  </div>
+  <p id="copyStatus" role="status"></p>
+</section>
+<section id="install" aria-labelledby="installTitle">
+  <div>
+    <div class="kicker" data-zh="本地安装">Local setup</div>
+    <h2 id="installTitle" data-zh="在 Codex 里安装 Skill">Install for Codex</h2>
+    <p data-zh="需要 Git 和 Python 3.9 或以上版本。运行安装命令后，新建 Codex 会话，粘贴一条提问。如已安装不同版本，安装会停止，原文件会保留。">With Git and Python 3.9+ installed, run these commands, then open a new Codex chat and paste a prompt. If a different version exists, installation stops to protect it.</p>
+    <a class="setupGuide" id="setupGuide" href="https://github.com/xzz12234/subscription-monetization-skill#install" data-zh="查看安装和更新说明 ↗">Installation and update guide ↗</a>
+  </div>
+  <div class="shell">
+    <div><span>Terminal</span><button id="copyInstall" type="button" data-zh="复制命令">Copy commands</button></div>
+    <pre><code id="commands">git clone https://github.com/xzz12234/subscription-monetization-skill.git
+cd subscription-monetization-skill
+python3 install.py
+python3 install.py --verify</code></pre>
+  </div>
+</section>
+</main>
+<main id="calculator" hidden>
+<nav id="scenarios" aria-label="Scenarios"><button id="tab0"></button><button id="tab1"></button><button id="tab2"></button><button id="reset"></button></nav>
 <div class="panel">
 <section><div class="kicker" id="kicker"></div>
 <h1><span id="first"></span> <span id="second"></span></h1>
@@ -154,7 +225,7 @@ function render(){
 }
 function show(reset=true){
  document.documentElement.lang=lang;
- put('language',t('中文','English'));put('reset',t('Reset','重置'));
+ put('reset',t('Reset','重置'));
  const labels=t(['Intro offer','Payment retry','Bundle'],['首周优惠','扣款恢复','组合包']);
  labels.forEach((title,i)=>{const node=$('tab'+i);node.textContent=title;const span=document.createElement('span');span.textContent='0'+(i+1);node.prepend(span);node.setAttribute('aria-pressed',i===tab)});
  put('kicker',t('Scenario 0'+(tab+1)+' / '+(tab===1?'Recovered cash':'Unit economics'),'情景 0'+(tab+1)+' / '+(tab===1?'实收变化':'套餐贡献')));
@@ -172,17 +243,81 @@ function show(reset=true){
  put('ask',t('Would you roll it out?','值得放量吗？'));
  put('about',t('Try the same question in Codex. The skill checks the math, flags missing evidence and suggests the next experiment.','把示例问题交给 Codex。技能会核对计算、指出缺失证据，并建议下一轮实验。'));
  put('get',t('Install the skill ↗','安装技能 ↗'));
- $('get').href=$('repo').href+(lang==='en'?'#install':'/blob/main/README.zh-CN.md#安装');
+ $('get').href=installGuide();
  put('privacy',t('Synthetic examples · Inputs stay in this browser · Compare equal-sized groups.','模拟案例 · 输入仅留在浏览器 · 两组样本量应相同。'));
  put('guide',t('Read the eight experiment patterns ↗','阅读八类实验指南 ↗'));
  render();
 }
-function load(){const p=location.hash.slice(1).split('/');lang=p[0]==='zh'?'zh':'en';tab=Math.max(0,names.indexOf(p[1]));show()}
+const homeText=Array.from(document.querySelectorAll('[data-zh]'),el=>[el,el.textContent]);
+const baseTitle=document.title;
+const installGuide=()=>$('repo').href+(lang==='en'?'#install':'/blob/main/README.zh-CN.md#安装');
+const homeMode=()=>!$('home').hidden;
+function showHome(){
+ homeText.forEach(([el,en])=>{el.textContent=t(en,el.dataset.zh)});
+ $('copyStatus').textContent='';
+ $('installLink').href='#'+lang+'/install';
+ $('demoLink').href='#'+lang+'/offer';
+ $('setupGuide').href=installGuide();
+ put('privacy',t('Fictional examples · Calculations stay in your browser.','示例均为模拟数据 · 网页计算在本地完成。'));
+ put('guide',t('Explore all eight experiments ↗','查看八类订阅实验 ↗'));
+}
+function draw(reset=true){
+ const parts=location.hash.slice(1).split('/');
+ const demo=names.indexOf(parts[1]);
+ const install=parts[1]==='install'||parts[0]==='install';
+ lang=parts[0]==='zh'?'zh':'en';
+ document.documentElement.lang=lang;
+ document.title=demo>=0?t('Break-even calculator · Subscription Monetization','订阅商业化 · 保本线计算器'):t(baseTitle,'Subscription Monetization · 订阅商业化 Codex Skill');
+ $('home').hidden=demo>=0;
+ $('calculator').hidden=demo<0;
+ $('brand').href='#'+lang;
+ $('brand').title=t('Skill overview','返回 Skill 介绍');
+ put('language',t('中文','English'));
+ put('starLabel',t('Star on GitHub','去 GitHub 点 Star'));
+ $('repo').setAttribute('aria-label',$('starLabel').textContent);
+ if(demo>=0){
+   tab=demo;
+   show(reset);
+   $('scenarios').setAttribute('aria-label',t('Scenarios','试算场景'));
+ }else showHome();
+ if(install) $('install').scrollIntoView();
+ else if(reset)window.scrollTo(0,0);
+}
 function updateLink(){history.replaceState(null,'','#'+lang+'/'+names[tab])}
 for(let i=0;i<3;i++)$('tab'+i).onclick=()=>{if(i!==tab){tab=i;show();updateLink()}};
 for(const input of items)input.addEventListener('input',render);
-$('language').onclick=()=>{lang=lang==='en'?'zh':'en';show(false);updateLink()};
+$('language').onclick=()=>{
+ const target=lang==='en'?'zh':'en';
+ const anchor=homeMode()?(/install$/.test(location.hash)?'/install':''):'/'+names[tab];
+ history.replaceState(null,'','#'+target+anchor);
+ draw(false);
+};
 $('reset').onclick=()=>show();
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('scenario').textContent);put('copy',t('Copied ✓','已复制 ✓'))}catch{const range=document.createRange();range.selectNodeContents($('scenario'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);put('copy',t('Text selected · Copy manually','已选中，请手动复制'))}};
-addEventListener('hashchange',load);load();
-</script></html>
+async function copyText(button,text,source){
+ try{
+   await navigator.clipboard.writeText(text);
+   button.textContent=t('Copied ✓','已复制 ✓');
+ }catch{
+   if(source.textContent!==text) source.textContent=text;
+   const range=document.createRange();
+   range.selectNodeContents(source);
+   const sel=window.getSelection();
+   sel.removeAllRanges();sel.addRange(range);
+   button.textContent=t('Selected · Copy manually','已选中，请手动复制');
+ }
+}
+$('copy').onclick=()=>copyText($('copy'),$('scenario').textContent,$('scenario'));
+$('copyInstall').onclick=()=>copyText($('copyInstall'),$('commands').textContent,$('commands'));
+for(const button of document.querySelectorAll('.copy-example')){
+ button.onclick=()=>{
+   $('copyStatus').textContent='';
+   for(const b of document.querySelectorAll('.copy-example')) b.textContent=t('Copy prompt','复制提问');
+   copyText(button,'$subscription-monetization '+button.previousElementSibling.textContent,$('copyStatus'));
+ };
+}
+$('installLink').onclick=()=>{
+ if(location.hash===$('installLink').hash) $('install').scrollIntoView();
+};
+addEventListener('hashchange',()=>draw());
+draw();
+</script></body></html>
