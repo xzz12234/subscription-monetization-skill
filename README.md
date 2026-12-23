@@ -2,13 +2,15 @@
 
 [**Try the calculator**](https://xzz12234.github.io/subscription-monetization-skill/) · [中文说明](README.zh-CN.md) · [Install](#install) · [Eight experiments](skills/subscription-monetization/references/experiments.md)
 
+A Codex skill for subscription growth teams. Try a scenario in your browser, then use the skill to check your own numbers and design a test.
+
 **Your intro offer got 60 more orders. Why did you lose $200 in contribution?**
 
 In this example, the offer added 100 introductory orders worth $30 each over 90 days. It also displaced 40 standard orders worth $80 each. The gain is $3,000. The loss is $3,200. Even with more orders, the offer stops paying off at the 38th displaced sale.
 
 [![Interactive offer calculator showing 60 extra orders and a $200 drop in 90-day contribution](docs/preview.png)](https://xzz12234.github.io/subscription-monetization-skill/#en/offer)
 
-This **Codex skill** helps founders and growth teams design subscription tests, check what a win displaced and decide whether to roll out. The browser demo runs locally with synthetic examples. The Python calculator works offline with aggregate data. Neither needs billing credentials.
+**Useful for your next experiment?** Click **Star** at the top of this repository to find it again. The demo uses fictional numbers. The calculators work offline without billing credentials.
 
 ## Three ways to try it
 
@@ -54,7 +56,19 @@ python3 skills/subscription-monetization/scripts/economics.py compare examples/c
 
 The [sample CSV](examples/cohorts.csv) has unequal group sizes. Payer rate rises from 4% to 5%, while contribution per 1,000 assigned falls from $1,300 to $1,200. Ad spend is blank, so CAC stays unknown. See [measurement and CSV rules](skills/subscription-monetization/references/measurement.md) for the formulas and limitations.
 
-## What the skill covers
+## From ad spend to collected revenue
+
+A fictional cohort cost $1,200 to acquire. Its 20 new paying customers contributed $1,500 before ads over 35 days. At a target of 1.2×, the CAC ceiling is $62.50. The average CAC of $60 clears it. Spending another $300 for four new customers would cost $75 each.
+
+```sh
+python3 skills/subscription-monetization/scripts/growth.py feedback USD 35 1200 20 1500 --target 1.2
+python3 skills/subscription-monetization/scripts/growth.py creative examples/assets.csv
+python3 skills/subscription-monetization/scripts/joint.py loss 200 80 15 30 20 10 5
+```
+
+Compare [markets](skills/subscription-monetization/references/markets.md), [creative themes](skills/subscription-monetization/references/creative.md), [offers](skills/subscription-monetization/references/offers.md) and [ad payback](skills/subscription-monetization/references/feedback.md). The [five evidence checks](skills/subscription-monetization/references/joint.md) cover event coverage, revenue leakage, experiment design, reliability and opportunity sizing. The optional audit adapter needs Node.js and compatible local QA skills. The calculators and manual checks work independently.
+
+## Eight subscription experiments
 
 - **Acquisition** — intro offer placement and an optional smaller offer after a price objection.
 - **Checkout** — authorized payment reuse, add-on order, and bundle substitution.

@@ -70,6 +70,13 @@ footer{border-top:1px solid var(--line);padding:19px 0 28px;font-size:13px;color
 [lang=zh] h1{letter-spacing:-.032em;line-height:1.18}
 @media(max-width:880px){.wrap{max-width:600px}.panel,aside{grid-template-columns:1fr;gap:24px}.panel{padding:10px 0 30px}h1{font-size:clamp(37px,7.75vw,54px)}header{padding:17px 0}.brand{font-size:16px}.controls{gap:14px}nav{margin:15px 0;flex-wrap:wrap}nav button{padding:8px 10px;font-size:13px}nav button span{display:none}nav #reset{padding-right:0}.form{margin-top:20px;gap:14px}label{display:flex;flex-direction:column;justify-content:space-between}#readout{padding:24px}footer{flex-wrap:wrap}#intro{font-size:16px}.row{margin-top:16px}}
 @media(max-width:510px){.brand{max-width:165px;font-size:14px;line-height:1.2}.logo{flex:none}.controls .action{font-size:13px;padding:8px 12px}.controls{gap:12px}.row{font-size:13px}nav{gap:3px}nav button{padding:8px 7px}nav #reset{font-size:12px}#net .money{font-size:26px}.money{font-size:18px}h1{margin-top:12px;margin-bottom:14px}#readout{border-radius:16px;padding:20px}}
+.save{display:flex;align-items:center;gap:15px;justify-content:space-between;margin-top:22px}
+.save p{font-size:14px;line-height:1.4;color:#e4efeb}
+#star{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:11px 15px;border-radius:9px;color:var(--ink);background:var(--lime);font-size:14px;font-weight:700;text-decoration:none}
+#star svg{width:16px;height:16px;fill:currentColor}
+#star:focus-visible{outline-color:white}
+@media(max-width:510px){.save{gap:10px;margin-top:16px}.save p{font-size:13px}#star{font-size:13px;padding:11px 12px}}
+@media(max-width:360px){.save{align-items:start;flex-direction:column}}
 </style>
 <div class="wrap">
 <header>
@@ -95,6 +102,11 @@ footer{border-top:1px solid var(--line);padding:19px 0 28px;font-size:13px;color
 <div class="row"><span id="name1"></span><span id="v1" class="money"></span></div><div class="track"><i id="bar1"></i></div>
 <div class="row" id="net"><span id="delta"></span><span class="money" id="value"></span></div>
 <div id="floor"><b id="limit"></b><p id="explain"></p></div>
+<div class="save">
+<p id="saveText"></p>
+<a id="star" href="https://github.com/xzz12234/subscription-monetization-skill" target="_blank" rel="noopener">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.2 6.6 7.3 1-5.3 5.1 1.3 7.3-6.5-3.4-6.5 3.4 1.3-7.3L1.5 9.1l7.3-1z"/></svg><span id="starText"></span>
+</a></div>
 </section>
 </div>
 <aside>
@@ -155,10 +167,12 @@ function show(reset=true){
  const titles=[t(['90-day contribution','New intro orders','Lost standard orders','Net change'],['90 天贡献','新增首周方案贡献','损失的标准套餐贡献','净变化']),t(['Recovered cash','Test receipts','Control receipts','Net change'],['恢复实收','实验组收款','对照组收款','净变化']),t(['Basket contribution','Bundle contribution','Lost standalone contribution','Net change'],['总贡献','组合包贡献','损失的单品贡献','净变化'])];
  ['summary','name0','name1','delta'].forEach((k,i)=>put(k,titles[tab][i]));
  put('limit',t('Break-even rule','保本线'));
+ put('saveText',t('Save this for your next experiment.','收藏后随时试算。'));
+ put('starText',t('Star on GitHub ↗','去 GitHub 点 Star ↗'));
  put('ask',t('Would you roll it out?','值得放量吗？'));
  put('about',t('Try the same question in Codex. The skill checks the math, flags missing evidence and suggests the next experiment.','把示例问题交给 Codex。技能会核对计算、指出缺失证据，并建议下一轮实验。'));
  put('get',t('Install the skill ↗','安装技能 ↗'));
- $('get').href=$('repo').href+(lang==='en'?'#install':'/blob/main/README.zh-CN.md');
+ $('get').href=$('repo').href+(lang==='en'?'#install':'/blob/main/README.zh-CN.md#安装');
  put('privacy',t('Synthetic examples · Inputs stay in this browser · Compare equal-sized groups.','模拟案例 · 输入仅留在浏览器 · 两组样本量应相同。'));
  put('guide',t('Read the eight experiment patterns ↗','阅读八类实验指南 ↗'));
  render();

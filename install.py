@@ -11,7 +11,9 @@ NAME = "subscription-monetization"
 SOURCE = Path(__file__).resolve().parent / "skills" / NAME
 FILES = (
     "SKILL.md", "agents/openai.yaml", "references/experiments.md",
-    "references/measurement.md", "scripts/economics.py",
+    "references/measurement.md", "references/markets.md",
+    "references/creative.md", "references/offers.md", "references/feedback.md",
+    "references/joint.md", "scripts/economics.py", "scripts/growth.py", "scripts/joint.py",
 )
 
 

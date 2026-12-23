@@ -1,0 +1,4 @@
+asset,market,kind,language,theme,currency,spend,payers,gross24
+a1,US,video,en,weekly-report,USD,600,10,300
+a2,US,video,en,weekly-report,USD,400,7,240
+a3,US,video,en,unknown,USD,200,3,

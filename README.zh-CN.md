@@ -2,13 +2,15 @@
 
 [**在线试算**](https://xzz12234.github.io/subscription-monetization-skill/#zh/offer) · [English](README.md) · [安装](#安装) · [八类实验设计](skills/subscription-monetization/references/experiments.md)
 
+给订阅产品创始人、增长和支付团队的 Codex 技能。先在线改几个数字算保本线，再用自己的汇总数据找出值得做的实验。
+
 **首周优惠多卖了 60 单，为什么 90 天净贡献反而少了 200 美元？**
 
 假设首周体验多卖了 100 单，每单贡献 30 美元。同时，原本有人会买的标准套餐少卖了 40 单，每单贡献 80 美元。新增 3,000 美元，损失 3,200 美元。只要标准套餐少卖到第 38 单，总贡献就会低于原来。
 
 [![点击试算低价首周挤掉标准套餐后的净贡献](docs/preview.png)](https://xzz12234.github.io/subscription-monetization-skill/#zh/offer)
 
-这是给做订阅产品的创始人、增长和支付团队用的 Codex 技能。给出报价路径、实验结果或两组汇总数据，看看哪一步在损失收入、什么条件下能打平，以及下一轮应该改哪里。网页可直接打开，脚本可离线使用，无需支付凭据。
+下次做定价实验还想用？到[仓库首页](https://github.com/xzz12234/subscription-monetization-skill)点一下 **Star** 就能收藏。网页使用模拟数据，计算脚本可离线运行，无需支付凭据。
 
 ## 先试三个例子
 
@@ -52,6 +54,18 @@ python3 skills/subscription-monetization/scripts/economics.py compare examples/c
 ```
 
 [示例 CSV](examples/cohorts.csv) 中，两组规模不同，付费率从 4% 升至 5%，每千名入组者的贡献却从 1,300 美元降至 1,200 美元。由于没有填入可归因广告费，实际 CAC 保持未知。完整定义见[计量口径](skills/subscription-monetization/references/measurement.md)。
+
+## 从广告花费算到实际收款
+
+举个模拟例子。花 1,200 美元带来 20 名首次付费用户，35 天内扣广告费前贡献 1,500 美元。目标回收 1.2 倍时，每位新客成本上限是 62.50 美元。当前平均成本 60 美元，满足目标。如果再花 300 美元只增加 4 名新客，新增部分每客成本就到了 75 美元。
+
+```sh
+python3 skills/subscription-monetization/scripts/growth.py feedback USD 35 1200 20 1500 --target 1.2
+python3 skills/subscription-monetization/scripts/growth.py creative examples/assets.csv
+python3 skills/subscription-monetization/scripts/joint.py loss 200 80 15 30 20 10 5
+```
+
+可以分别查[国家与市场](skills/subscription-monetization/references/markets.md)、[素材主题](skills/subscription-monetization/references/creative.md)、[商品报价](skills/subscription-monetization/references/offers.md)和[投放回收](skills/subscription-monetization/references/feedback.md)。[五项联合分析](skills/subscription-monetization/references/joint.md)覆盖埋点审计、收入流失诊断、实验埋点设计、数据可信度和增收机会估算。计算器和手工核验可独立使用。可选的自动审计需要 Node.js 和本地兼容的 QA 技能。
 
 ## 八类实验
 
